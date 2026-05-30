@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Bungee&display=swap");
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #06060a;
+  color: theme(colors.text);
+  font-family: theme(fontFamily.sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------- animated background grid ---------- */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(167, 139, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  animation: grid-drift 30s linear infinite;
+}
+@keyframes grid-drift {
+  to { background-position: 60px 60px; }
+}
+
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(700px 500px at 85% 5%, rgba(236, 72, 153, 0.18), transparent 60%),
+    radial-gradient(800px 600px at 5% 30%, rgba(34, 211, 238, 0.13), transparent 60%),
+    radial-gradient(600px 400px at 50% 100%, rgba(167, 139, 250, 0.2), transparent 60%);
+  animation: glow-pulse 12s ease-in-out infinite alternate;
+}
+@keyframes glow-pulse {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 2;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- gradient text ---------- */
+.gradient-text {
+  background: linear-gradient(135deg, #f0abfc 0%, #a78bfa 40%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-pan 8s ease infinite;
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- glitch ---------- */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch::before {
+  color: #f0abfc;
+  transform: translate(-2px, 0);
+  mix-blend-mode: screen;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+  animation: glitch-1 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+  color: #22d3ee;
+  transform: translate(2px, 0);
+  mix-blend-mode: screen;
+  clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%);
+  animation: glitch-2 2.5s infinite linear alternate-reverse;
+}
+@keyframes glitch-1 {
+  0%, 80%, 100% { transform: translate(-2px, 0); }
+  82% { transform: translate(-6px, 1px); }
+  85% { transform: translate(2px, -1px); }
+  88% { transform: translate(-2px, 0); }
+}
+@keyframes glitch-2 {
+  0%, 80%, 100% { transform: translate(2px, 0); }
+  82% { transform: translate(6px, -1px); }
+  85% { transform: translate(-2px, 1px); }
+  88% { transform: translate(2px, 0); }
+}
+
+/* ---------- blinking caret ---------- */
+.caret::after {
+  content: "▍";
+  margin-left: 4px;
+  color: theme(colors.accent);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+/* ---------- marquee ---------- */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: reveal 0.7s 0.1s ease forwards;
+}
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- card hover shine ---------- */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.7s;
+}
+.shine:hover::before {
+  transform: translateX(100%);
+}
+
+/* ---------- scanlines on hero ---------- */
+.scanlines {
+  position: relative;
+}
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 2px,
+    rgba(167, 139, 250, 0.025) 2px,
+    rgba(167, 139, 250, 0.025) 3px
+  );
+}
+
+::selection {
+  background: theme(colors.accent / 35%);
+  color: white;
+}
+
+/* ---------- avatar transparent treatment ----------
+   头像本身底色是深紫/黑，mix-blend-mode: lighten 会让深色像素与深色背景融合"消失"，
+   只剩角色主体浮现。配合 drop-shadow 给一圈紫色光晕。
+*/
+.avatar-blend {
+  mix-blend-mode: lighten;
+  filter:
+    contrast(1.08)
+    saturate(1.15)
+    drop-shadow(0 0 12px rgba(167, 139, 250, 0.45))
+    drop-shadow(0 0 32px rgba(167, 139, 250, 0.25));
+}
+
+/* ---------- chip glow ---------- */
+.chip {
+  background: rgba(167, 139, 250, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  color: #d8d6f5;
+  transition: all 0.2s;
+}
+.chip:hover {
+  background: rgba(167, 139, 250, 0.2);
+  border-color: rgba(167, 139, 250, 0.6);
+  transform: translateY(-2px);
+}
+
+/* ---------- hide scrollbar everywhere except body if needed ---------- */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
